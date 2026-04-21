@@ -37,8 +37,4 @@ public class Author {
         this.writtenBooks = writtenBooks;
     }
 
-//    public void setWrittenBooks(Set<Book> writtenBooks) {
-//        this.writtenBooks.addAll(writtenBooks);
-//    }
-
 }

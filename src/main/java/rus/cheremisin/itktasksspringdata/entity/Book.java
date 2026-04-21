@@ -1,9 +1,10 @@
 package rus.cheremisin.itktasksspringdata.entity;
 
-import lombok.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import lombok.experimental.FieldDefaults;
-
-import java.util.List;
 
 @FieldDefaults(level = AccessLevel.PRIVATE)
 @RequiredArgsConstructor
@@ -23,6 +24,7 @@ public class Book {
         this.author = author;
         this.publishingYear = publishingYear;
     }
+
     public Book(Long id, String title, Author author, int publishingYear) {
         this.id = id;
         this.title = title;

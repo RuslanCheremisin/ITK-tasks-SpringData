@@ -15,7 +15,6 @@ import rus.cheremisin.itktasksspringdata.repository.AuthorRepository;
 import rus.cheremisin.itktasksspringdata.repository.BookRepository;
 import rus.cheremisin.itktasksspringdata.service.BookService;
 
-
 import java.util.List;
 
 @Service

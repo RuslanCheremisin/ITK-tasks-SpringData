@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RestController;
 import rus.cheremisin.itktasksspringdata.dto.AddBookRequest;
 import rus.cheremisin.itktasksspringdata.dto.BookDto;
 import rus.cheremisin.itktasksspringdata.dto.UpdateBookRequest;
-import rus.cheremisin.itktasksspringdata.entity.Book;
 import rus.cheremisin.itktasksspringdata.service.BookService;
 
 import java.util.List;

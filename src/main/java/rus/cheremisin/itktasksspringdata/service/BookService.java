@@ -4,7 +4,6 @@ import org.springframework.data.domain.Pageable;
 import rus.cheremisin.itktasksspringdata.dto.AddBookRequest;
 import rus.cheremisin.itktasksspringdata.dto.BookDto;
 import rus.cheremisin.itktasksspringdata.dto.UpdateBookRequest;
-import rus.cheremisin.itktasksspringdata.entity.Book;
 
 import java.util.List;
 

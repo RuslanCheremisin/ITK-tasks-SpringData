@@ -3,7 +3,12 @@ package rus.cheremisin.itktasksspringdata.config;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
-import rus.cheremisin.itktasksspringdata.exception.*;
+import rus.cheremisin.itktasksspringdata.exception.AuthorIsNotAddedToDBException;
+import rus.cheremisin.itktasksspringdata.exception.AuthorIsNotUpdatedToDBException;
+import rus.cheremisin.itktasksspringdata.exception.AuthorNotFoundException;
+import rus.cheremisin.itktasksspringdata.exception.BookIsNotAddedToDBException;
+import rus.cheremisin.itktasksspringdata.exception.BookNotFoundException;
+import rus.cheremisin.itktasksspringdata.exception.DBConnectionFailureException;
 
 
 @ControllerAdvice
@@ -47,6 +52,7 @@ public class MyExceptionHandler {
                 .internalServerError()
                 .body(ex.getMessage());
     }
+
     @ExceptionHandler(AuthorIsNotUpdatedToDBException.class)
     public ResponseEntity<String> handleAuthorIsNotUpdatedToDBException(
             AuthorIsNotUpdatedToDBException ex) {
@@ -64,7 +70,6 @@ public class MyExceptionHandler {
                 .internalServerError()
                 .body(ex.getMessage());
     }
-
 
 
 }
