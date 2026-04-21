@@ -17,10 +17,10 @@ public class MyExceptionHandler {
     }
 
     @ExceptionHandler(AuthorNotFoundException.class)
-    public ResponseEntity<String> handleAuthorNotFoundException(AuthorNotFoundException ex) {
+    public ResponseEntity<String> handleAuthorNotFoundException() {
         return ResponseEntity
-                .badRequest()
-                .body(ex.getMessage());
+                .notFound()
+                .build();
     }
 
     @ExceptionHandler(NullPointerException.class)

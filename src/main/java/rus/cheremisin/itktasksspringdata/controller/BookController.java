@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import rus.cheremisin.itktasksspringdata.dto.AddBookRequest;
 import rus.cheremisin.itktasksspringdata.dto.BookDto;
+import rus.cheremisin.itktasksspringdata.dto.UpdateBookRequest;
 import rus.cheremisin.itktasksspringdata.entity.Book;
 import rus.cheremisin.itktasksspringdata.service.BookService;
 
@@ -52,20 +53,15 @@ public class BookController {
         return ResponseEntity.ok(bookService.getBookById(id));
     }
 
-    @GetMapping("/byTitle/{title}")
-    public ResponseEntity<BookDto> getBookByTitle(@Valid @PathVariable("title") String title) {
-        return ResponseEntity.ok(bookService.getBookByTitle(title));
-    }
 
     @PostMapping()
     public ResponseEntity<BookDto> addBook(@Valid @RequestBody AddBookRequest request) {
         return ResponseEntity.ok(bookService.addBook(request));
     }
 
-    @PutMapping("/{id}")
-    public ResponseEntity<BookDto> editBook(@PathVariable("id") @Min(1) Long id,
-                                         @Valid @RequestBody BookDto bookDTO) {
-        return ResponseEntity.ok(bookService.editBook(id, bookDTO));
+    @PutMapping
+    public ResponseEntity<BookDto> updateBook(@Valid @RequestBody UpdateBookRequest request) {
+        return ResponseEntity.ok(bookService.updateBook(request));
     }
 
     @DeleteMapping("/{id}")

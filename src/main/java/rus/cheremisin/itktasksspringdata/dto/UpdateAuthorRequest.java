@@ -1,4 +1,6 @@
 package rus.cheremisin.itktasksspringdata.dto;
 
-public record UpdateAuthorRequest(Long id, String firstName, String lastName, String alias, int birthYear) {
+import jakarta.validation.constraints.Min;
+
+public record UpdateAuthorRequest(@Min(1) Long id, String firstName, String lastName, String alias, @Min(0) int birthYear) {
 }

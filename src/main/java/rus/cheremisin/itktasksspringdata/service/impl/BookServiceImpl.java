@@ -7,6 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import rus.cheremisin.itktasksspringdata.dto.AddBookRequest;
 import rus.cheremisin.itktasksspringdata.dto.BookDto;
+import rus.cheremisin.itktasksspringdata.dto.UpdateBookRequest;
 import rus.cheremisin.itktasksspringdata.entity.Author;
 import rus.cheremisin.itktasksspringdata.entity.Book;
 import rus.cheremisin.itktasksspringdata.mapper.BookMapper;
@@ -50,17 +51,15 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
-    public BookDto getBookByTitle(String title) {
-        return null;
-    }
-
-    @Override
-    public BookDto editBook(Long id, BookDto bookDto) {
-        return null;
+    public BookDto updateBook(UpdateBookRequest request) {
+        Author author = authorRepository.getAuthorById(request.authorId());
+        Book bookToUpdate = new Book(request.title(), author, request.publishingYear());
+        Book updatedBook = bookRepository.updateBook(request.id(), bookToUpdate);
+        return bookMapper.toDto(updatedBook);
     }
 
     @Override
     public void deleteBook(Long id) {
-
+        bookRepository.removeBook(id);
     }
 }

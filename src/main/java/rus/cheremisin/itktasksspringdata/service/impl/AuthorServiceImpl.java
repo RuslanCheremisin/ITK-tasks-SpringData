@@ -46,4 +46,9 @@ public class AuthorServiceImpl implements AuthorService {
         Author updatedAuthor = authorRepository.updateAuthor(request.id(), authorMapper.fromUpdateRequestToAuthor(request));
         return authorMapper.toDto(updatedAuthor);
     }
+
+    @Override
+    public void removeAuthor(Long id) {
+        authorRepository.removeAuthor(id);
+    }
 }

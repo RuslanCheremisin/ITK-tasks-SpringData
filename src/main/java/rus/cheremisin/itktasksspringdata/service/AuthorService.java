@@ -7,6 +7,7 @@ import rus.cheremisin.itktasksspringdata.dto.UpdateAuthorRequest;
 import java.util.List;
 
 public interface AuthorService {
+
     AuthorDto addAuthor(AuthorDto dto);
 
     AuthorDto getAuthorById(Long id);
@@ -14,4 +15,6 @@ public interface AuthorService {
     List<AuthorDto> getAllAuthors(Pageable pageable);
 
     AuthorDto updateAuthor(UpdateAuthorRequest request);
+
+    void removeAuthor(Long id);
 }

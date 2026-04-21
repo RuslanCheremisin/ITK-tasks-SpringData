@@ -143,11 +143,13 @@ public class AuthorRepository {
         try (PreparedStatement statement = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             int affectedRows = statement.executeUpdate();
             if (affectedRows == 0) {
-                StringBuilder sbex = new StringBuilder("Failed attempt to update author ");
-                sb.append(author.getFirstName());
-                sb.append(" ");
-                sb.append(author.getLastName());
-                throw new SQLException(sbex.toString());
+                StringBuilder sbex = new StringBuilder("Author not found! Failed attempt to update author ");
+                sbex.append(author.getFirstName());
+                sbex.append(" ");
+                sbex.append(author.getLastName());
+                sbex.append(" with id=");
+                sbex.append(id);
+                throw new AuthorNotFoundException(sbex.toString());
             }
 
             try (ResultSet generatedKeys = statement.getGeneratedKeys()) {
@@ -161,5 +163,18 @@ public class AuthorRepository {
             throw new AuthorIsNotAddedToDBException(e.getMessage());
         }
 
+    }
+
+    public void removeAuthor(Long id) {
+        String sql = new String("DELETE FROM authors WHERE id = " + id);
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            int affectedRows = statement.executeUpdate();
+            if (affectedRows == 0) {
+                String message = new String("Failed attempt to delete author with id=" + id);
+                throw new SQLException(message);
+            }
+        } catch (SQLException e) {
+            throw new AuthorNotFoundException(e.getMessage());
+        }
     }
 }

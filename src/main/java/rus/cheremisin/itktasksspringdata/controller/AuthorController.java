@@ -51,5 +51,11 @@ public class AuthorController {
         return ResponseEntity.ok(authorService.updateAuthor(request));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteAuthor(@Valid @PathVariable("id") Long id) {
+        authorService.removeAuthor(id);
+        return ResponseEntity.noContent().build();
+    }
+
 
 }
